@@ -1,0 +1,511 @@
+/* Fonts are loaded via <link rel="preconnect"> + <link rel="stylesheet"> in
+   _app.js — an @import here would serialise a render-blocking round trip
+   behind this file. Design tokens mirror the NNDYM Youth Dashboard. */
+
+/* ─── Design tokens ──────────────────────────────────────────── */
+:root {
+  --cream:        oklch(0.972 0.012 80);
+  --cream-2:      oklch(0.955 0.014 75);
+  --surface:      #ffffff;
+  --ink:          oklch(0.22 0.018 50);
+  --ink-2:        oklch(0.36 0.02  50);
+  --ink-3:        oklch(0.55 0.018 50);
+  --line:         oklch(0.91 0.012 80);
+
+  --coral:        oklch(0.72 0.16 50);
+  --coral-deep:   oklch(0.56 0.17 45);
+  --coral-tint:   oklch(0.95 0.04 55);
+
+  --mint:         oklch(0.78 0.13 165);
+  --mint-deep:    oklch(0.58 0.13 165);
+  --mint-tint:    oklch(0.95 0.045 165);
+
+  --lilac:        oklch(0.74 0.13 295);
+  --lilac-deep:   oklch(0.55 0.14 295);
+  --lilac-tint:   oklch(0.95 0.04 295);
+
+  --sun:          oklch(0.86 0.15 95);
+  --sun-deep:     oklch(0.48 0.13 90);
+  --sun-tint:     oklch(0.96 0.06 95);
+
+  --sage:         oklch(0.78 0.08 145);
+  --rose:         oklch(0.78 0.13 20);
+  --sky:          oklch(0.78 0.12 230);
+
+  --accent:       var(--coral);
+  --accent-deep:  var(--coral-deep);
+  --accent-tint:  var(--coral-tint);
+
+  --radius:       18px;
+  --radius-sm:    12px;
+  --radius-lg:    24px;
+  --shadow-sm:    0 1px 2px rgba(28,16,24,0.04), 0 1px 0 oklch(0.92 0.012 80);
+  --shadow:       0 6px 24px -10px rgba(28,16,24,0.10), 0 1px 0 oklch(0.92 0.012 80);
+  --pad:          1.5rem;
+}
+
+/* ─── Base ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  padding: 0;
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+
+/* ─── Nav ───────────────────────────────────────────────────── */
+.yd-nav {
+  position: sticky; top: 0; z-index: 1200;
+  background: oklch(0.972 0.012 80 / 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.yd-nav__inner {
+  max-width: 1180px; margin: 0 auto;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 0.85rem 1.5rem;
+}
+.yd-nav__brand {
+  display: flex; align-items: center; gap: 0.7rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: 1.05rem;
+  color: var(--ink); background: none; border: none; cursor: pointer;
+  padding: 0; flex-shrink: 0; line-height: 1.15;
+}
+.yd-nav__brandsub {
+  display: block; font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem; font-weight: 500; color: var(--ink-3);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.yd-nav__logo { color: var(--accent-deep); display: flex; align-items: center; }
+.yd-nav__links { display: flex; gap: 0.15rem; flex: 1; }
+.yd-nav__link {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 500; font-size: 0.875rem;
+  color: var(--ink-2);
+  background: none; border: none; cursor: pointer;
+  white-space: nowrap; flex-shrink: 0;
+  font-family: inherit;
+  transition: background .15s, color .15s;
+  text-decoration: none; display: inline-block;
+}
+.yd-nav__link:hover { background: var(--cream-2); color: var(--ink); }
+.yd-nav__link.is-active { background: var(--ink); color: var(--cream); }
+.yd-nav__right { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+
+/* Below 720px the link row is replaced by the drawer trigger. The extra
+   .yd-nav qualifier is what lets these beat .yd-nav__links and .yd-iconbtn,
+   which they would otherwise only tie with on specificity. */
+.yd-nav .yd-nav__menubtn { display: none; }
+@media (max-width: 720px) {
+  .yd-nav .yd-nav__links--desktop { display: none; }
+  .yd-nav .yd-nav__menubtn { display: inline-flex; }
+  .yd-nav__inner { gap: 1rem; padding: 0.75rem 1rem; }
+}
+
+.yd-iconbtn {
+  width: 40px; height: 40px;
+  border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  cursor: pointer; transition: background .15s, color .15s;
+}
+.yd-iconbtn:hover { background: var(--accent-tint); color: var(--ink); }
+
+/* Mobile drawer */
+.yd-drawer__scrim {
+  position: fixed; inset: 0; z-index: 1300;
+  background: oklch(0.22 0.018 50 / 0.35);
+  backdrop-filter: blur(2px);
+  border: none; padding: 0; cursor: pointer;
+}
+.yd-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1301;
+  width: min(260px, 82vw);
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  animation: yd-slide .18s ease-out;
+}
+@keyframes yd-slide { from { transform: translateX(100%); } to { transform: none; } }
+.yd-drawer__head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.25rem 0.75rem; border-bottom: 1px solid var(--line);
+}
+.yd-drawer__title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; }
+.yd-drawer__list { padding: 0.5rem 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.yd-drawer__link {
+  padding: 0.7rem 1.1rem; border-radius: 999px;
+  font-size: 0.92rem; font-weight: 500; color: var(--ink-2);
+  transition: background .15s, color .15s;
+}
+.yd-drawer__link:hover { background: var(--cream-2); }
+.yd-drawer__link.is-active { background: var(--ink); color: var(--cream); font-weight: 600; }
+
+/* ─── Page shell ─────────────────────────────────────────────── */
+.yd-main { max-width: 1180px; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
+@media (max-width: 560px) { .yd-main { padding: 1.5rem 1rem 4rem; } }
+.yd-page { display: flex; flex-direction: column; gap: 3rem; }
+.yd-page--narrow { max-width: 820px; margin: 0 auto; }
+
+/* ─── Cards ──────────────────────────────────────────────────── */
+.yd-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--pad);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--line);
+}
+
+/* ─── Buttons ────────────────────────────────────────────────── */
+.yd-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600; font-size: 0.95rem; font-family: inherit;
+  min-height: 48px; border: none; cursor: pointer;
+  transition: transform .12s, background .15s, color .15s;
+  text-decoration: none;
+}
+.yd-btn:hover { transform: translateY(-1px); }
+.yd-btn:active { transform: translateY(0); }
+.yd-btn--primary { background: var(--ink); color: var(--cream); }
+.yd-btn--primary:hover { background: oklch(0.30 0.02 50); }
+.yd-btn--ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.yd-btn--ghost:hover { background: var(--cream-2); }
+.yd-btn--sm { min-height: 40px; padding: 0.55rem 1rem; font-size: 0.88rem; }
+
+.yd-backlink {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  color: var(--ink-3); font-weight: 500; font-size: 0.92rem;
+  background: none; border: none; cursor: pointer; padding: 0; font-family: inherit;
+  transition: color .15s;
+}
+.yd-backlink:hover { color: var(--ink); }
+
+/* ─── Badges ─────────────────────────────────────────────────── */
+.yd-badge {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.yd-badge--coral    { background: var(--coral-tint); color: var(--coral-deep); }
+.yd-badge--mint     { background: var(--mint-tint);  color: var(--mint-deep); }
+.yd-badge--lilac    { background: var(--lilac-tint); color: var(--lilac-deep); }
+.yd-badge--sun      { background: var(--sun-tint);   color: var(--sun-deep); }
+.yd-badge--sky      { background: oklch(0.95 0.03 230); color: oklch(0.42 0.12 230); }
+.yd-badge--sage     { background: oklch(0.95 0.03 145); color: oklch(0.42 0.08 145); }
+.yd-badge--neutral  { background: oklch(0.94 0.01 60); color: var(--ink-2); }
+
+/* ─── Section header ──────────────────────────────────────────── */
+.yd-sec { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; gap: 1rem; flex-wrap: wrap; }
+.yd-sec__left { display: flex; align-items: center; gap: 0.85rem; min-width: 0; flex: 1; }
+.yd-sec__icon {
+  width: 40px; height: 40px;
+  background: var(--accent-tint); color: var(--accent-deep);
+  border-radius: 12px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.yd-sec__title { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+.yd-sec__sub { color: var(--ink-3); font-size: 0.9rem; margin: 0.15rem 0 0; }
+
+/* ─── Hero ───────────────────────────────────────────────────── */
+.yd-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: stretch; }
+@media (max-width: 860px) { .yd-hero { grid-template-columns: 1fr; } }
+.yd-hero__copy { align-self: center; padding-top: 0.5rem; }
+.yd-hero__eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.85rem; color: var(--ink-2); font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; margin-bottom: 1.25rem;
+}
+.yd-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+.yd-dot--mint { background: var(--mint); box-shadow: 0 0 0 4px var(--mint-tint); }
+.yd-hero__title { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.05; margin-bottom: 0.75rem; }
+.yd-hero__sub { color: var(--ink-2); font-size: 1.05rem; max-width: 42ch; margin: 0 0 1.75rem; }
+.yd-hero__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+/* Dark snapshot card (mirrors the dashboard's "snap" card) */
+.yd-snap {
+  background: var(--ink); color: var(--cream);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  display: flex; flex-direction: column; gap: 1.5rem;
+  position: relative; overflow: hidden;
+}
+.yd-snap::before {
+  content: ''; position: absolute; right: -60px; top: -60px;
+  width: 220px; height: 220px; border-radius: 999px;
+  background: var(--accent); opacity: 0.18; pointer-events: none;
+}
+.yd-snap__eyebrow { color: oklch(1 0 0 / 0.5); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.35rem; }
+.yd-snap__name { font-family: 'Space Grotesk'; font-size: 1.6rem; font-weight: 700; line-height: 1.15; position: relative; }
+.yd-snap__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; position: relative; }
+.yd-snap__val { font-family: 'Space Grotesk'; font-size: 2rem; font-weight: 700; line-height: 1; }
+.yd-snap__lbl { font-size: 0.8rem; color: oklch(1 0 0 / 0.55); margin-top: 0.3rem; }
+.yd-snap__quote {
+  position: relative; font-size: 0.93rem; line-height: 1.65;
+  color: oklch(1 0 0 / 0.72); border-left: 2px solid var(--accent);
+  padding-left: 0.9rem; margin: 0;
+}
+
+/* ─── Search ─────────────────────────────────────────────────── */
+.yd-search { position: relative; }
+.yd-search__icon {
+  position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%);
+  color: var(--ink-3); pointer-events: none; display: flex;
+}
+.yd-search__input {
+  width: 100%;
+  padding: 1rem 3rem 1rem 3rem;
+  font: inherit; font-size: 1rem;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  min-height: 56px;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: border-color .15s, box-shadow .15s;
+}
+.yd-search__input::placeholder { color: var(--ink-3); }
+/* The page draws its own clear button, so suppress WebKit's native one —
+   otherwise a type="search" field shows two overlapping ✕ controls. */
+.yd-search__input::-webkit-search-cancel-button,
+.yd-search__input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.yd-search__input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-tint); }
+.yd-search__clear {
+  position: absolute; right: 0.85rem; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border-radius: 999px;
+  border: none; background: var(--cream-2); color: var(--ink-2);
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.yd-search__clear:hover { background: var(--accent-tint); color: var(--accent-deep); }
+
+.yd-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.1rem; }
+.yd-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.45rem 0.9rem; border-radius: 999px;
+  font-family: inherit; font-size: 0.85rem; font-weight: 500;
+  color: var(--ink-2); background: var(--surface);
+  border: 1.5px solid var(--line); cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.yd-chip:hover { background: var(--cream-2); }
+.yd-chip.is-active { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.yd-chip__count { font-size: 0.75rem; opacity: 0.6; font-variant-numeric: tabular-nums; }
+
+.yd-results__meta { color: var(--ink-3); font-size: 0.88rem; margin: 0 0 1rem; }
+.yd-results__meta mark { background: var(--sun-tint); color: var(--ink); border-radius: 4px; padding: 0 0.15em; }
+
+/* ─── Kirtan list ────────────────────────────────────────────── */
+.yd-klist { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+@media (max-width: 560px) { .yd-klist { grid-template-columns: 1fr; } }
+.yd-kcard {
+  display: flex; gap: 1rem; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform .14s, box-shadow .14s, border-color .14s;
+}
+.yd-kcard:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: oklch(0.86 0.03 60); }
+.yd-kcard__num {
+  width: 38px; height: 38px; flex-shrink: 0;
+  border-radius: 11px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.yd-kcard__body { min-width: 0; flex: 1; }
+.yd-kcard__title {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 1.02rem; line-height: 1.3; margin-bottom: 0.3rem;
+}
+.yd-kcard__title mark { background: var(--sun-tint); color: inherit; border-radius: 3px; padding: 0 0.1em; }
+.yd-kcard__meta { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--ink-3); }
+.yd-kcard__line {
+  margin: 0.55rem 0 0; font-size: 0.85rem; color: var(--ink-3);
+  font-style: italic; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.yd-empty { text-align: center; padding: 3.5rem 1.5rem; color: var(--ink-3); }
+.yd-empty__title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.4rem; }
+
+/* ─── Kirtan detail ──────────────────────────────────────────── */
+.yd-detail { display: flex; flex-direction: column; gap: 1.75rem; }
+.yd-detail__head { display: flex; flex-direction: column; gap: 0.85rem; }
+.yd-detail__title { font-size: clamp(1.7rem, 4.2vw, 2.5rem); font-weight: 700; line-height: 1.08; }
+.yd-detail__meta { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.yd-detail__figure { margin: 0.5rem 0 0; }
+.yd-detail__figure img {
+  display: block; width: 100%; max-width: 200px; height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.yd-block { }
+.yd-block__head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.yd-block__icon {
+  width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.yd-block__icon--coral { background: var(--coral-tint); color: var(--coral-deep); }
+.yd-block__icon--mint  { background: var(--mint-tint);  color: var(--mint-deep); }
+.yd-block__icon--lilac { background: var(--lilac-tint); color: var(--lilac-deep); }
+.yd-block__icon--sun   { background: var(--sun-tint);   color: var(--sun-deep); }
+.yd-block__title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; }
+.yd-block__sub { font-size: 0.82rem; color: var(--ink-3); margin: 0.1rem 0 0; }
+
+.yd-partlabel {
+  font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3);
+  display: flex; align-items: center; gap: 0.8rem; margin: 0.5rem 0 -0.25rem;
+}
+.yd-partlabel::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+/* Verse */
+.yd-verse { display: flex; flex-direction: column; gap: 1.15rem; }
+.yd-stanza { display: flex; gap: 1rem; align-items: flex-start; }
+.yd-stanza__n {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.78rem;
+  color: var(--accent-deep); background: var(--accent-tint);
+  border-radius: 999px; min-width: 24px; height: 24px; margin-top: 0.25rem;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.yd-stanza__lines { flex: 1; min-width: 0; }
+.yd-stanza__line {
+  font-size: 1.02rem; line-height: 1.75; color: var(--ink);
+  font-style: italic; letter-spacing: 0.005em;
+}
+.yd-stanza__line--cont { padding-left: 1.5rem; }
+@media (max-width: 560px) { .yd-stanza__line--cont { padding-left: 0.85rem; } }
+
+/* Gujarati scans */
+.yd-guj { display: flex; flex-direction: column; gap: 0.85rem; }
+.yd-guj__scroll {
+  width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  display: flex; justify-content: center;
+}
+.yd-guj__img {
+  display: block; width: 100%; height: auto;
+  max-width: 620px;
+  /* Multiply drops the scan's white ground onto the card so the lyrics read as
+     type on the page rather than as a pasted-in rectangle. */
+  mix-blend-mode: multiply;
+}
+.yd-guj__hint { display: none; }
+@media (max-width: 620px) {
+  /* These are images of type — scaling them to a phone's width makes the
+     matras illegible, so hold a readable size and let the block scroll. */
+  .yd-guj__scroll { justify-content: flex-start; }
+  .yd-guj__img { width: 540px; max-width: none; flex-shrink: 0; }
+  .yd-guj__hint {
+    display: block; font-size: 0.76rem; color: var(--ink-3);
+    margin: -0.35rem 0 0;
+  }
+}
+
+/* Prose */
+.yd-prose p { font-size: 1rem; line-height: 1.75; color: var(--ink-2); margin: 0 0 1rem; }
+.yd-prose p:last-child { margin-bottom: 0; }
+
+.yd-pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.yd-pager__btn {
+  display: flex; flex-direction: column; gap: 0.2rem;
+  padding: 0.9rem 1.2rem; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line); background: var(--surface);
+  max-width: 48%; transition: border-color .15s, background .15s;
+}
+.yd-pager__btn:hover { border-color: var(--accent); background: var(--accent-tint); }
+.yd-pager__lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 600; }
+.yd-pager__name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.92rem; }
+@media (max-width: 560px) { .yd-pager__btn { max-width: 100%; flex: 1; } }
+
+/* ─── Santos ─────────────────────────────────────────────────── */
+.yd-santos { display: flex; flex-direction: column; gap: 2rem; }
+.yd-santonav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.yd-santo { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: start; scroll-margin-top: 90px; }
+@media (max-width: 760px) { .yd-santo { grid-template-columns: 1fr; gap: 1.25rem; } }
+.yd-santo__aside { position: sticky; top: 90px; }
+@media (max-width: 760px) { .yd-santo__aside { position: static; } }
+.yd-santo__portrait {
+  width: 100%; border-radius: var(--radius-sm);
+  border: 1px solid var(--line); background: var(--cream-2);
+  display: block;
+}
+.yd-santo__placeholder {
+  width: 100%; aspect-ratio: 3 / 4; border-radius: var(--radius-sm);
+  border: 1px dashed var(--line); background: var(--cream-2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: 2.4rem; color: var(--ink-3);
+}
+.yd-santo__name { font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
+.yd-santo__alias { color: var(--accent-deep); font-weight: 600; font-size: 0.92rem; margin: 0.3rem 0 0; }
+.yd-santo__count { font-size: 0.85rem; color: var(--ink-3); margin: 0.75rem 0 0; }
+.yd-santo__body { margin-top: 1.25rem; }
+.yd-santo__kirtans { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.yd-minilink {
+  display: inline-flex; padding: 0.4rem 0.85rem; border-radius: 999px;
+  font-size: 0.83rem; background: var(--cream); border: 1px solid var(--line);
+  color: var(--ink-2); transition: background .15s, color .15s, border-color .15s;
+}
+.yd-minilink:hover { background: var(--accent-tint); border-color: var(--accent); color: var(--ink); }
+
+/* ─── Footer ─────────────────────────────────────────────────── */
+.yd-footer { border-top: 1px solid var(--line); background: var(--surface); }
+.yd-footer__inner {
+  max-width: 1180px; margin: 0 auto;
+  padding: 3.5rem 1.5rem 2rem;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+}
+@media (max-width: 800px) { .yd-footer__inner { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 540px) { .yd-footer__inner { grid-template-columns: 1fr; } }
+.yd-footer__brand { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem; }
+.yd-footer__name { font-family: 'Space Grotesk'; font-weight: 700; font-size: 1rem; }
+.yd-footer__tagline { font-size: 0.85rem; color: var(--ink-3); line-height: 1.7; max-width: 320px; margin: 0; }
+.yd-footer__col-label {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--ink-3); margin: 0 0 1rem;
+}
+.yd-footer__link {
+  display: block; font-size: 0.88rem; color: var(--ink-2);
+  margin-bottom: 0.6rem; text-decoration: none; transition: color .15s;
+}
+.yd-footer__link:hover { color: var(--ink); }
+.yd-footer__bottom {
+  max-width: 1180px; margin: 0 auto;
+  padding: 1.25rem 1.5rem 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem; color: var(--ink-3); text-align: center;
+}
+
+@media print {
+  .yd-nav, .yd-footer, .yd-pager, .yd-backlink { display: none !important; }
+  .yd-card { box-shadow: none; border-color: #ddd; }
+}
