@@ -107,7 +107,7 @@ export default function Home({ list, stats }) {
         </section>
 
         {/* ── Search ───────────────────────────────────────────── */}
-        <section id="search">
+        <section id="search" className="yd-home__search">
           <div className="yd-search">
             <span className="yd-search__icon"><SearchIcon width={19} height={19} /></span>
             <input
@@ -116,7 +116,7 @@ export default function Home({ list, stats }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search a kirtan, a composer, a raag, or a line of the lyrics…"
+              placeholder="Search kirtans or lyrics…"
               aria-label="Search kirtans"
             />
             {query && (
@@ -157,7 +157,7 @@ export default function Home({ list, stats }) {
         </section>
 
         {/* ── Results ──────────────────────────────────────────── */}
-        <section>
+        <section className="yd-home__results">
           <div className="yd-sec">
             <div className="yd-sec__left">
               <span className="yd-sec__icon"><MusicIcon width={19} height={19} /></span>

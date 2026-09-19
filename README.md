@@ -59,6 +59,15 @@ Two things are worth knowing about the extraction:
 (long kirtans such as *Aaj maare orde re* have four), and each part carries its
 `english` stanzas, `gujarati` image refs, `leela` and `arth` paragraphs.
 
+## Phones
+
+Checked at 320 / 360 / 430px on every page: nothing scrolls sideways and every
+tap target clears 44px. Hover effects are gated behind `(hover: hover)` so they
+don't stick after a tap, the nav collapses to a full-height drawer under 720px,
+and on narrow screens the home page reorders itself so the search field is
+reachable without scrolling past the hero. Gujarati lyrics keep a legible size
+and scroll horizontally instead of shrinking; pinch zoom is left enabled.
+
 ## Styling
 
 The design system is carried over from `nndym-youth-dashboard`: the same

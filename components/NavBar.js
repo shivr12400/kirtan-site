@@ -32,40 +32,48 @@ export default function NavBar() {
                  : router.pathname.startsWith(path);
 
   return (
-    <header className="yd-nav">
-      <div className="yd-nav__inner">
-        <Link href="/" className="yd-nav__brand">
-          <span className="yd-nav__logo"><LotusIcon width={26} height={26} /></span>
-          <span>
-            Kirtan Leelaarth
-            <span className="yd-nav__brandsub">Amrutdhaara</span>
-          </span>
-        </Link>
+    // The drawer is a SIBLING of <header>, never a child. `.yd-nav` sets
+    // backdrop-filter, which makes it the containing block for any
+    // position: fixed descendant — nested, the drawer and its scrim resolved
+    // top/bottom against the 68px nav instead of the viewport and opened as
+    // a stub. Keep them outside the header.
+    <>
+      <header className="yd-nav">
+        <div className="yd-nav__inner">
+          <Link href="/" className="yd-nav__brand">
+            <span className="yd-nav__logo"><LotusIcon width={26} height={26} /></span>
+            <span>
+              Kirtan Leelaarth
+              <span className="yd-nav__brandsub">Amrutdhaara</span>
+            </span>
+          </Link>
 
-        <nav className="yd-nav__links yd-nav__links--desktop">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              href={item.path}
-              className={`yd-nav__link ${isActive(item.path) ? 'is-active' : ''}`}
+          <nav className="yd-nav__links yd-nav__links--desktop">
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                href={item.path}
+                className={`yd-nav__link ${isActive(item.path) ? 'is-active' : ''}`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="yd-nav__right">
+            <button
+              type="button"
+              className="yd-iconbtn yd-nav__menubtn"
+              aria-label="Open menu"
+              aria-expanded={open}
+              onClick={() => setOpen(true)}
             >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="yd-nav__right">
-          <button
-            type="button"
-            className="yd-iconbtn yd-nav__menubtn"
-            aria-label="Open menu"
-            aria-expanded={open}
-            onClick={() => setOpen(true)}
-          >
-            <MenuIcon />
-          </button>
+              <MenuIcon />
+            </button>
+          </div>
         </div>
-      </div>
+
+      </header>
 
       {open && (
         <>
@@ -92,6 +100,6 @@ export default function NavBar() {
           </div>
         </>
       )}
-    </header>
+    </>
   );
 }

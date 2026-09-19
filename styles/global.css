@@ -107,7 +107,6 @@ img { max-width: 100%; }
   transition: background .15s, color .15s;
   text-decoration: none; display: inline-block;
 }
-.yd-nav__link:hover { background: var(--cream-2); color: var(--ink); }
 .yd-nav__link.is-active { background: var(--ink); color: var(--cream); }
 .yd-nav__right { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
 
@@ -130,8 +129,6 @@ img { max-width: 100%; }
   border: 1px solid var(--line);
   cursor: pointer; transition: background .15s, color .15s;
 }
-.yd-iconbtn:hover { background: var(--accent-tint); color: var(--ink); }
-
 /* Mobile drawer */
 .yd-drawer__scrim {
   position: fixed; inset: 0; z-index: 1300;
@@ -159,8 +156,19 @@ img { max-width: 100%; }
   font-size: 0.92rem; font-weight: 500; color: var(--ink-2);
   transition: background .15s, color .15s;
 }
-.yd-drawer__link:hover { background: var(--cream-2); }
 .yd-drawer__link.is-active { background: var(--ink); color: var(--cream); font-weight: 600; }
+
+/* ─── App shell ──────────────────────────────────────────────── */
+.yd-shell {
+  display: flex; flex-direction: column;
+  background: var(--cream);
+  overflow-x: hidden;
+  /* dvh tracks the visible area as mobile Safari's toolbars slide away;
+     vh is the static fallback for browsers without it. */
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.yd-shell__main { flex-grow: 1; }
 
 /* ─── Page shell ─────────────────────────────────────────────── */
 .yd-main { max-width: 1180px; margin: 0 auto; padding: 2rem 1.5rem 6rem; }
@@ -187,12 +195,9 @@ img { max-width: 100%; }
   transition: transform .12s, background .15s, color .15s;
   text-decoration: none;
 }
-.yd-btn:hover { transform: translateY(-1px); }
 .yd-btn:active { transform: translateY(0); }
 .yd-btn--primary { background: var(--ink); color: var(--cream); }
-.yd-btn--primary:hover { background: oklch(0.30 0.02 50); }
 .yd-btn--ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
-.yd-btn--ghost:hover { background: var(--cream-2); }
 .yd-btn--sm { min-height: 40px; padding: 0.55rem 1rem; font-size: 0.88rem; }
 
 .yd-backlink {
@@ -201,8 +206,6 @@ img { max-width: 100%; }
   background: none; border: none; cursor: pointer; padding: 0; font-family: inherit;
   transition: color .15s;
 }
-.yd-backlink:hover { color: var(--ink); }
-
 /* ─── Badges ─────────────────────────────────────────────────── */
 .yd-badge {
   display: inline-flex; align-items: center; gap: 0.3rem;
@@ -302,8 +305,6 @@ img { max-width: 100%; }
   border: none; background: var(--cream-2); color: var(--ink-2);
   cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
 }
-.yd-search__clear:hover { background: var(--accent-tint); color: var(--accent-deep); }
-
 .yd-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.1rem; }
 .yd-chip {
   display: inline-flex; align-items: center; gap: 0.4rem;
@@ -313,7 +314,6 @@ img { max-width: 100%; }
   border: 1.5px solid var(--line); cursor: pointer;
   transition: background .15s, color .15s, border-color .15s;
 }
-.yd-chip:hover { background: var(--cream-2); }
 .yd-chip.is-active { background: var(--ink); border-color: var(--ink); color: var(--cream); }
 .yd-chip__count { font-size: 0.75rem; opacity: 0.6; font-variant-numeric: tabular-nums; }
 
@@ -330,7 +330,6 @@ img { max-width: 100%; }
   box-shadow: var(--shadow-sm);
   transition: transform .14s, box-shadow .14s, border-color .14s;
 }
-.yd-kcard:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: oklch(0.86 0.03 60); }
 .yd-kcard__num {
   width: 38px; height: 38px; flex-shrink: 0;
   border-radius: 11px;
@@ -441,7 +440,6 @@ img { max-width: 100%; }
   border: 1.5px solid var(--line); background: var(--surface);
   max-width: 48%; transition: border-color .15s, background .15s;
 }
-.yd-pager__btn:hover { border-color: var(--accent); background: var(--accent-tint); }
 .yd-pager__lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); font-weight: 600; }
 .yd-pager__name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.92rem; }
 @media (max-width: 560px) { .yd-pager__btn { max-width: 100%; flex: 1; } }
@@ -475,8 +473,6 @@ img { max-width: 100%; }
   font-size: 0.83rem; background: var(--cream); border: 1px solid var(--line);
   color: var(--ink-2); transition: background .15s, color .15s, border-color .15s;
 }
-.yd-minilink:hover { background: var(--accent-tint); border-color: var(--accent); color: var(--ink); }
-
 /* ─── Footer ─────────────────────────────────────────────────── */
 .yd-footer { border-top: 1px solid var(--line); background: var(--surface); }
 .yd-footer__inner {
@@ -497,7 +493,6 @@ img { max-width: 100%; }
   display: block; font-size: 0.88rem; color: var(--ink-2);
   margin-bottom: 0.6rem; text-decoration: none; transition: color .15s;
 }
-.yd-footer__link:hover { color: var(--ink); }
 .yd-footer__bottom {
   max-width: 1180px; margin: 0 auto;
   padding: 1.25rem 1.5rem 2rem;
@@ -508,4 +503,114 @@ img { max-width: 100%; }
 @media print {
   .yd-nav, .yd-footer, .yd-pager, .yd-backlink { display: none !important; }
   .yd-card { box-shadow: none; border-color: #ddd; }
+}
+
+/* ─── Hover (fine pointers only) ───────────────────────────────
+   On touch, :hover sticks after a tap and leaves cards looking
+   selected, so every hover affordance is gated behind a real
+   pointer. Touch feedback is handled by the :active rules below. */
+@media (hover: hover) and (pointer: fine) {
+  .yd-nav__link:hover { background: var(--cream-2); color: var(--ink); }
+  .yd-iconbtn:hover { background: var(--accent-tint); color: var(--ink); }
+  .yd-drawer__link:hover { background: var(--cream-2); }
+  .yd-btn:hover { transform: translateY(-1px); }
+  .yd-btn--primary:hover { background: oklch(0.30 0.02 50); }
+  .yd-btn--ghost:hover { background: var(--cream-2); }
+  .yd-backlink:hover { color: var(--ink); }
+  .yd-search__clear:hover { background: var(--accent-tint); color: var(--accent-deep); }
+  .yd-chip:hover { background: var(--cream-2); }
+  .yd-kcard:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: oklch(0.86 0.03 60); }
+  .yd-pager__btn:hover { border-color: var(--accent); background: var(--accent-tint); }
+  .yd-minilink:hover { background: var(--accent-tint); border-color: var(--accent); color: var(--ink); }
+  .yd-footer__link:hover { color: var(--ink); }
+}
+
+/* ─── Touch ───────────────────────────────────────────────────────────────
+   Everything below targets phones and any coarse pointer. The width clause
+   is kept alongside `pointer: coarse` so a narrow desktop window gets the
+   same treatment — and so the layout stays checkable without a device. */
+@media (pointer: coarse), (max-width: 720px) {
+  /* A tap target under ~44px is hard to hit reliably. These all measured
+     21-40px, and each one is a primary control: composer filters, the saint
+     jump-links, the menu button, footer nav. */
+  .yd-chip { min-height: 44px; }
+  .yd-minilink { min-height: 44px; display: inline-flex; align-items: center; }
+  .yd-backlink { min-height: 44px; }
+  .yd-iconbtn, .yd-nav .yd-nav__menubtn { width: 44px; height: 44px; }
+  .yd-btn--sm { min-height: 44px; }
+  .yd-nav__brand { min-height: 44px; }
+  .yd-search__clear { width: 40px; height: 40px; right: 0.6rem; }
+  .yd-drawer__link { min-height: 48px; display: flex; align-items: center; }
+  .yd-footer__link {
+    min-height: 44px; display: flex; align-items: center;
+    margin-bottom: 0.1rem;
+  }
+  .yd-footer__col-label { margin-bottom: 0.5rem; }
+
+  /* Cards give back ~1rem of line width each side, which is the difference
+     between four and five words per line in the verse blocks. */
+  :root { --pad: 1.15rem; }
+  .yd-stanza { gap: 0.6rem; }
+  .yd-stanza__n { min-width: 22px; height: 22px; font-size: 0.72rem; }
+  .yd-stanza__line { font-size: 0.98rem; line-height: 1.7; }
+  .yd-stanza__line--cont { padding-left: 0.75rem; }
+  .yd-prose p { font-size: 0.97rem; }
+}
+
+/* Touch feedback, since these elements no longer have a hover state. */
+@media (hover: none) {
+  .yd-btn:active, .yd-chip:active, .yd-minilink:active,
+  .yd-pager__btn:active, .yd-kcard:active { opacity: 0.66; }
+  .yd-nav__link:active, .yd-drawer__link:active,
+  .yd-footer__link:active, .yd-backlink:active { opacity: 0.55; }
+}
+
+/* Keep the blue flash off taps; the :active rules above replace it. */
+a, button, input, [role='button'] { -webkit-tap-highlight-color: transparent; }
+
+/* ─── Notch / rounded-display safe areas ─────────────────────────────── */
+.yd-nav__inner,
+.yd-footer__inner,
+.yd-footer__bottom {
+  padding-left: max(1.5rem, env(safe-area-inset-left));
+  padding-right: max(1.5rem, env(safe-area-inset-right));
+}
+.yd-main {
+  padding-left: max(1.5rem, env(safe-area-inset-left));
+  padding-right: max(1.5rem, env(safe-area-inset-right));
+}
+@media (max-width: 720px) {
+  .yd-nav__inner { padding-left: max(1rem, env(safe-area-inset-left));
+                   padding-right: max(1rem, env(safe-area-inset-right)); }
+}
+@media (max-width: 560px) {
+  .yd-main { padding-left: max(1rem, env(safe-area-inset-left));
+             padding-right: max(1rem, env(safe-area-inset-right)); }
+  .yd-footer__inner { padding-left: max(1rem, env(safe-area-inset-left));
+                      padding-right: max(1rem, env(safe-area-inset-right)); }
+}
+.yd-drawer { padding-right: env(safe-area-inset-right); }
+
+/* ─── Reaching search on a phone ──────────────────────────────────────────
+   Stacked, the hero copy plus the dark panel run past two screen-heights
+   before the search field appears — and search is the whole point of the
+   page. `display: contents` dissolves the hero grid on narrow screens so
+   its two halves become siblings of the search and results sections, which
+   can then be ordered: copy, search, results, panel. */
+@media (max-width: 860px) {
+  .yd-hero { display: contents; }
+  .yd-hero__copy { order: 1; }
+  .yd-home__search { order: 2; }
+  .yd-home__results { order: 3; }
+  .yd-snap { order: 4; }
+}
+
+/* ─── Santos aside on a phone ─────────────────────────────────────────────
+   Lives at the end of the file on purpose: it ties .yd-santo__portrait on
+   specificity, so only source order lets it win. */
+@media (max-width: 760px) {
+  .yd-santo__aside { display: flex; align-items: center; gap: 1rem; }
+  .yd-santo__portrait, .yd-santo__placeholder { width: 116px; flex-shrink: 0; }
+  .yd-santo__placeholder { aspect-ratio: 3 / 4; font-size: 1.8rem; }
+  .yd-santo__count { margin: 0; }
 }
