@@ -4,3 +4,8 @@ out
 .DS_Store
 *.log
 scripts/*.raw.json
+
+# Environment / secrets
+.env
+.env.*
+!.env.example

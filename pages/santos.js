@@ -22,7 +22,7 @@ export default function SantosPage({ santos }) {
         <title>Santos Biography — Kirtan Leelaarth Amrutdhaara</title>
         <meta
           name="description"
-          content="Biographies of the Nand Santos — Muktanand, Brahmanand, Devanand, Nishkulanand, Premanand and Bhumanand Swami — whose kirtans fill this book."
+          content="Biographies of the Nand Santos — Muktanand, Brahmanand, Devanand, Nishkulanand, Premanand and Bhumanand Swami — whose kirtans fill this collection."
         />
       </Head>
 
@@ -32,9 +32,9 @@ export default function SantosPage({ santos }) {
             <div className="yd-sec__left">
               <span className="yd-sec__icon"><PeopleIcon width={19} height={19} /></span>
               <div>
-                <div className="yd-sec__title">Santos Biography</div>
+                <h1 className="yd-sec__title">Santos Biography</h1>
                 <p className="yd-sec__sub">
-                  The six Nand Santos whose kirtans make up this book
+                  The six Nand Santos whose kirtans make up this collection
                 </p>
               </div>
             </div>
@@ -61,7 +61,7 @@ export default function SantosPage({ santos }) {
                   <div className="yd-santo__placeholder">{s.short.charAt(0)}</div>
                 )}
                 <p className="yd-santo__count">
-                  {s.kirtans.length} kirtan{s.kirtans.length === 1 ? '' : 's'} in this book
+                  {s.kirtans.length} kirtan{s.kirtans.length === 1 ? '' : 's'} in this collection
                 </p>
               </div>
 

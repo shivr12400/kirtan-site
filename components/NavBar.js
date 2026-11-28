@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { MenuIcon, CloseIcon, LotusIcon } from './icons';
+import { MenuIcon, CloseIcon } from './icons';
+import Logo from './Logo';
 
 const navItems = [
   { label: 'Kirtans',   path: '/' },
@@ -41,7 +42,7 @@ export default function NavBar() {
       <header className="yd-nav">
         <div className="yd-nav__inner">
           <Link href="/" className="yd-nav__brand">
-            <span className="yd-nav__logo"><LotusIcon width={26} height={26} /></span>
+            <Logo className="yd-nav__logo" />
             <span>
               Kirtan Leelaarth
               <span className="yd-nav__brandsub">Amrutdhaara</span>

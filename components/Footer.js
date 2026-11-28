@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { LotusIcon } from './icons';
+import Logo from './Logo';
 
 const links = [
   { label: 'All Kirtans',       href: '/' },
   { label: 'Santos Biography',  href: '/santos' },
-  { label: 'About the Book',    href: '/about' },
+  { label: 'About',             href: '/about' },
 ];
 
 export default function Footer() {
@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="yd-footer__inner">
         <div>
           <div className="yd-footer__brand">
-            <span style={{ color: 'var(--accent-deep)' }}><LotusIcon width={24} height={24} /></span>
+            <Logo className="yd-footer__logo" />
             <span className="yd-footer__name">Kirtan Leelaarth Amrutdhaara</span>
           </div>
           <p className="yd-footer__tagline">
@@ -30,14 +30,12 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="yd-footer__col-label">Publisher</p>
-          <span className="yd-footer__link">Shree Kutch Satsang<br />Swaminarayan Temple</span>
-          <span className="yd-footer__link">Kenton, Harrow — UK</span>
+          <p className="yd-footer__col-label">Presented by</p>
+          <p className="yd-footer__text">
+            <strong>NNDYM</strong>
+            Nar Narayan Dev Yuvak Mandal
+          </p>
         </div>
-      </div>
-      <div className="yd-footer__bottom">
-        Text and artwork © 2008 Shree Kutch Satsang Swaminarayan Temple, Kenton&nbsp;Harrow.
-        Published 4th May 2008 (Chaitra Vad 14, Samvat 2064).
       </div>
     </footer>
   );

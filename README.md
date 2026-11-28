@@ -1,7 +1,7 @@
 # Kirtan Leelaarth Amrutdhaara
 
-A searchable web edition of *Kirtan Leelaarth Amrutdhaara* (Shree Kutch Satsang
-Swaminarayan Temple, Kenton Harrow, 2008) — 55 kirtans of the Nand Santos, each
+A searchable web edition of *Kirtan Leelaarth Amrutdhaara* (2008), presented by
+NNDYM (Nar Narayan Dev Yuvak Mandal) — 55 kirtans of the Nand Santos, each
 with the story behind its composition and the meaning of its verses, plus one
 Sanskrit stotra added from outside the book.
 
@@ -20,7 +20,7 @@ npm run lint
 | `/` | Hero + search. Type to filter all 56 kirtans by title, composer, raag or a line of the transliterated lyrics; chips filter by composer. |
 | `/kirtan/[slug]` | One kirtan, in the book's reading order reversed for singers: **Kirtan (English)** → **કીર્તન (Gujarati)** → **Leela** → **Arth**. Sections a source doesn't have are simply omitted. |
 | `/santos` | Biographies of the six Nand Santos, with portraits and links to each one's kirtans. |
-| `/about` | The book's foreword and publication details. |
+| `/about` | Foreword (`content/about.js`) and publication details. |
 
 ## Where the content comes from
 

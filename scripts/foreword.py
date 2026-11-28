@@ -52,5 +52,13 @@ if buf:
     paras.append(dict(text=re.sub(r'\s+', ' ', ' '.join(buf)).strip(), bullet=bullet))
 
 paras = [p for p in paras if p['text']]
+
+# The site is presented by NNDYM, so the original publisher's name is left
+# out: drop the paragraph that announces the temple's publication list, and
+# cut the temple from the editorial sign-off.
+TEMPLE = 'Shree Kutch Satsang Swaminarayan Temple'
+paras = [p for p in paras if TEMPLE not in p['text'] or not p['text'].startswith('Following')]
+for p in paras:
+    p['text'] = re.sub(TEMPLE + r',? Kenton,? Harrow', '', p['text']).strip()
 json.dump(paras, open(os.path.join(DATA, 'foreword.json'), 'w'), indent=1, ensure_ascii=False)
 print('foreword paragraphs:', len(paras))

@@ -80,7 +80,6 @@ export default function Home({ list, stats }) {
 
           <div className="yd-snap">
             <div>
-              <p className="yd-snap__eyebrow">From the foreword</p>
               <p className="yd-snap__name">Kirtan Bhakti</p>
             </div>
             <p className="yd-snap__quote">
@@ -179,7 +178,7 @@ export default function Home({ list, stats }) {
               <div className="yd-empty__title">No kirtan matches that.</div>
               <p style={{ margin: '0 0 1.25rem' }}>
                 Try a shorter phrase — spellings of transliterated Gujarati vary
-                across the book (vaahlo / vahlo, aavo / avo).
+                across the collection (vaahlo / vahlo, aavo / avo).
               </p>
               <button type="button" className="yd-btn yd-btn--ghost yd-btn--sm" onClick={() => { setQuery(''); setAuthor(null); }}>
                 Reset search

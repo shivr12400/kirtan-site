@@ -36,6 +36,3 @@ export const LightIcon = (p) => (
 export const PeopleIcon = (p) => (
   <svg {...base} {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11" /></svg>
 );
-export const LotusIcon = (p) => (
-  <svg {...base} {...p}><path d="M12 3c2 2.2 3 4.6 3 7 0 2.4-1 4.4-3 6-2-1.6-3-3.6-3-6 0-2.4 1-4.8 3-7z" /><path d="M12 16c-2.6 1.6-5.4 1.7-8 .4 1-2.4 2.8-4 5.4-4.6" /><path d="M12 16c2.6 1.6 5.4 1.7 8 .4-1-2.4-2.8-4-5.4-4.6" /><path d="M4 16.4c1.6 2.9 4.5 4.6 8 4.6s6.4-1.7 8-4.6" /></svg>
-);

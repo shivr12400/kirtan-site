@@ -1,0 +1,19 @@
+// The About page's foreword. Hand-written for this site (it replaces the 2008
+// book's foreword), so it lives here rather than in data/, which the scripts
+// regenerate.
+
+export const greeting = 'Jay Shree Swaminarayan,';
+
+export const paragraphs = [
+  'The Swaminarayan Sampraday (faith) is supported by its six pillars: Lord Shree Swaminarayan (God), Mandir (Temple), Shastra (Holy Books), Acharya (Guru), Santos (Holy Saints), and Devotees. The growth, strength, and inter-supportiveness of these six pillars are key to the spread of the Swaminarayan Faith. Lord Shree Swaminarayan has acknowledged these pillars and laid down the key responsibilities for each of the pillars. He instructed his Nand-Santos to write Shastras which helped the devotees to perform devotion (Bhakti), acquire true knowledge (Gnan), practice righteous living (Dharma), and develop non-attachment to everything material except Supreme God, Lord Shree Swaminarayan (Vairagya).',
+  'There are nine types of bhakti, of which Lord Shree Swaminarayan has singled out Kirtan Bhakti as one of the most important and fundamental in our devotion to God. Lord Shree Swaminarayan has said that ‘anyone who sings 100 Kirtans composed by Brahmanand Swami with love and affection will receive darshan of His Divine form’. In our modern-day world, it can be seen quite evidently that, due to the busy life of an individual, Kirtan Bhakti can be seen to be most appropriate, where it is possible to sing kirtan/bhajans in our spare time, or on our way to and from work or school, and also be able to dance to the tune of the Kirtan.',
+  'With ‘Kirtan Leelaarth Amrutdhaara’, we aim to encourage today’s youth to be able to read and sing the Kirtans written by Nand Santos, understand what they are singing, and thereby be able to perform Kirtan Bhakti from within their heart. For each Kirtan, a story about how and why the poet sang the Kirtan has been narrated before the Kirtan, and the meaning conveyed from the lyrics used by the poet has been explained after the Kirtan. Having read the content, the reader will be able to understand the atmosphere in which the Kirtan was sung and thereby be able to visualise this when singing the Kirtan. Furthermore, the reader should be able to understand the meaning of the Kirtan being sung. We hope that, with the narration and explanation for each Kirtan, one will be able to sing the Kirtan with love and from within his heart, thereby being able to please Lord Shree Swaminarayan.',
+  'Today’s youth perform Kirtan Bhakti in various ways. Many mandirs have NNDYM-led initiatives for weekly instrument classes. Yuvaks have the opportunity to learn and practice instruments such as tabla or piano to enhance their Kirtan Bhakti experience. Some mandirs have the NNDYM chapter perform Kirtan Bhakti in the main sabha every month. Each year at the annual NNDYM Summer Camp, there is the tradition of K-factor. This is a Kirtan Bhakti competition where all attendees learn, practice, and sing a kirtan with their respective group for the entire duration of the Camp and sing it on the final day in a competition-style event in front of an audience of their peers. This site can help yuvaks better understand the Kirtans they sing routinely.',
+  'We hope that by bringing “Kirtan Bhakti” to life with this site, the Swaminarayan Sampraday can grow from strength to strength and encourage today’s youth to participate in our common goal to reach the Divine Abode, which we call Akshardhaam. Every effort has been made to ensure that the true story and meaning of the Kirtan is conveyed through this site.',
+  'Various sources such as Kirtan books and leela’s were studied and researched by numerous NNDYM members, along with the involvement of Santos.',
+];
+
+export const inspirers = [
+  'Param Pujya Dharma Dhurandhar 1008 Acharya Shree Koshalendraprasadji Maharaj',
+  'Param Pujya 108 Bhavi Acharya Shree Vrajendraprasadji Maharaj',
+];
